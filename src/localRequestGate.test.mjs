@@ -125,6 +125,22 @@ test('a trusted proxy may forward http, but not an X-Forwarded-For chain or any 
   }
 });
 
+test('a trusted proxy may send an X-Forwarded-Host equal to Host (Tailscale Serve), but no other', () => {
+  function admit(forwardedHost, isTrustedProxy = true) {
+    return admitSameSiteRequest({
+      hostHeader: 'pc.tail1234.ts.net',
+      protocol: 'https:',
+      origin: 'https://pc.tail1234.ts.net',
+      secFetchSite: 'same-origin',
+      proxyHeaders: { 'x-forwarded-proto': 'https', 'x-forwarded-for': '100.64.0.2', 'x-forwarded-host': forwardedHost },
+      isTrustedProxy,
+    });
+  }
+  assert.equal(admit('PC.tail1234.ts.net').ok, true);
+  assert.equal(admit('evil.example').ok, false);
+  assert.equal(admit('pc.tail1234.ts.net', false).ok, false);
+});
+
 // The pinned acceptance cases of #978.
 
 test('Acceptance Case 1: Untrusted peer with X-Forwarded-Proto is refused with 403', () => {

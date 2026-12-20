@@ -1,27 +1,33 @@
 # Usar God's Eye View en iPhone y Android
 
-La app corre en tu computadora Windows. El celular la abre por Wi-Fi.
+La app corre en tu computadora Windows. Tailscale (gratis, uso personal) conecta tu celular con la PC desde cualquier lugar, con HTTPS. Solo tus dispositivos pueden entrar.
 
 ## Preparar la computadora (una vez)
 
 1. Instala Node.js 24 LTS desde https://nodejs.org.
-2. Descarga este repositorio: botón verde **Code** > **Download ZIP**. Descomprime el ZIP.
-3. Abre la carpeta. Haz doble clic en `abrir-en-celular.bat`.
-4. Si Windows pregunta por el firewall, permite el acceso en **Redes privadas**.
-5. Espera la línea `Network: http://...:4173`. Anota esa dirección.
+2. Instala Tailscale desde https://tailscale.com/download. Crea tu cuenta e inicia sesión.
+3. En https://login.tailscale.com/admin/dns activa **HTTPS Certificates**.
+4. Descarga este repositorio: botón verde **Code** > **Download ZIP**. Descomprime el ZIP.
+5. Abre la carpeta. Haz doble clic en `abrir-en-celular.bat`.
+6. Si Tailscale muestra un enlace para habilitar Serve o HTTPS, ábrelo y acepta.
+7. Espera el recuadro con la dirección `https://....ts.net`. Anota esa dirección.
+8. Llaves API (opcional): en la PC abre `http://localhost:4173` > **POWER UP**.
 
-## Abrir en el celular
+## Preparar el celular (una vez)
 
-1. Conecta el celular al mismo Wi-Fi que la computadora.
-2. Abre la dirección anotada (Safari en iPhone, Chrome en Android).
-3. iPhone: toca **Compartir** > **Agregar a pantalla de inicio**.
-4. Android: toca **⋮** > **Agregar a la pantalla principal**.
-5. Desde ahora, abre la app con el ícono.
+1. Instala la app Tailscale (App Store o Play Store).
+2. Inicia sesión con la misma cuenta. Enciende la conexión.
+3. Abre la dirección `https://....ts.net` (Safari en iPhone, Chrome en Android).
+4. iPhone: toca **Compartir** > **Agregar a pantalla de inicio**.
+5. Android: toca **⋮** > **Agregar a la pantalla principal**.
+
+## Uso diario
+
+1. En la PC: doble clic en `abrir-en-celular.bat`.
+2. En el celular: Tailscale encendido. Toca el ícono.
 
 ## Límites
 
-- La computadora debe estar encendida, con la ventana negra abierta.
-- Fuera de tu Wi-Fi no abre.
-- El micrófono (voz) no funciona por esta vía: el celular exige HTTPS. Usa el chat escrito.
-- Si la dirección cambia (el router asigna otra), vuelve a anotarla y crea el ícono otra vez.
-- Cualquier persona en tu Wi-Fi puede abrir la app y usar tus llaves API. Usa esto solo en tu red de casa.
+- La PC debe estar encendida, con la ventana negra abierta.
+- Si la PC se suspende, la app no abre. Configura Windows para que no se suspenda.
+- Provider Settings (POWER UP) solo funciona en la PC, no en el celular.

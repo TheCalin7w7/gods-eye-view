@@ -50,8 +50,12 @@ export function hasProxySignals(headers = {}) {
   );
 }
 
-/** A listed proxy may add one X-Forwarded-For and one HTTP(S) scheme. */
-function isSingleHopForwarding(headers) {
+/**
+ * A listed proxy may add one X-Forwarded-For and one HTTP(S) scheme, and an
+ * X-Forwarded-Host equal to the Host it passed on (Tailscale Serve always sends
+ * one), which tells the server nothing new.
+ */
+function isSingleHopForwarding(headers, hostHeader) {
   const proto = String(headers['x-forwarded-proto'] || '')
     .trim()
     .toLowerCase();
@@ -60,6 +64,17 @@ function isSingleHopForwarding(headers) {
   const rest = { ...headers };
   delete rest['x-forwarded-for'];
   delete rest['x-forwarded-proto'];
+  const host = String(hostHeader || '')
+    .trim()
+    .toLowerCase();
+  if (
+    host &&
+    String(rest['x-forwarded-host'] || '')
+      .trim()
+      .toLowerCase() === host
+  ) {
+    delete rest['x-forwarded-host'];
+  }
   return !hasProxySignals(rest);
 }
 
@@ -140,7 +155,7 @@ export function admitSameSiteRequest({
   // forward one hop.
   if (
     isTrustedProxy
-      ? !isSingleHopForwarding(proxyHeaders)
+      ? !isSingleHopForwarding(proxyHeaders, hostHeader)
       : hasProxySignals(proxyHeaders)
   ) {
     return {
